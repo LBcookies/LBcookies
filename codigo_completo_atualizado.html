@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Secreto & Gestão de Cookies - Sistema Completo</title>
+    <style>
+        /* PALETA DE CORES E ESTILOS GERAIS (PRESENVANDO A IDENTIDADE VISUAL DO SITE) */
+        :root {
+            --cor-principal-cacau: #4a2c11;
+            --cor-rosa-suave: #ffb3c6;
+            --cor-rosa-destaque: #d96b7a;
+            --cor-fundo-creme: #fff5f6;
+            --cor-branco: #ffffff;
+            --cor-cinza-texto: #555555;
+            --transicao-suave: all 0.3s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo-creme);
+            color: var(--cor-principal-cacau);
+            overflow-x: hidden;
+        }
+
+        /* NAVEGAÇÃO / NAVBAR */
+        header {
+            background-color: var(--cor-branco);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(74, 44, 17, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container h1 {
+            font-size: 1.6rem;
+            color: var(--cor-principal-cacau);
+            font-weight: 800;
+        }
+        .logo-container span {
+            color: var(--cor-rosa-destaque);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cor-principal-cacau);
+            font-weight: 600;
+            transition: var(--transicao-suave);
+        }
+
+        .nav-links a:hover {
+            color: var(--cor-rosa-destaque);
+        }
+
+        /* ÍCONE DE COOKIE DE FIDELIDADE FLUTUANTE NA NAVBAR */
+        .navbar-loyalty-status {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            background: #fff0f2;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 2px solid var(--cor-rosa-destaque);
+            font-weight: bold;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar-loyalty-status:hover {
+            transform: scale(1.05);
+        }
+
+        .mini-cookie-icon {
+            font-size: 1.4rem;
+            animation: pulseCookie 2s infinite ease-in-out;
+        }
+
+        .cookie-balance-badge {
+            background: var(--cor-rosa-destaque);
+            color: var(--cor-branco);
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+            box-shadow: 0 2px 5px rgba(217, 107, 122, 0.4);
+        }
+
+        @keyframes pulseCookie {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        /* BANNER ROTATIVO (ESTILO CACAU LOVERS) */
+        .cookie-lovers-banner {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: var(--cor-principal-cacau);
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.2);
+        }
+
+        .banner-slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            text-align: center;
+            padding: 20px 10%;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .banner-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--cor-branco);
+            font-weight: 700;
+        }
+
+        .banner-content h2 span {
+            color: var(--cor-rosa-suave);
+        }
+
+        .banner-content p {
+            font-size: 1.1rem;
+            color: #f1e4e6;
+        }
+
+        .banner-progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: 2;
+        }
+
+        .banner-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--cor-rosa-suave);
+            transition: width 0.1s linear;
+        }
+
+        /* REGRAS DO PROGRAMA DE FIDELIDADE (A CADA R$20 = 1 COOKIE) */
+        .loyalty-rule-section {
+            background-color: #fff0f2;
+            padding: 25px 5%;
+            text-align: center;
+            border-bottom: 3px dashed var(--cor-rosa-destaque);
+        }
+
+        .rule-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .digital-cookie-coin {
+            font-size: 3.2rem;
+            animation: floatCoin 3.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes floatCoin {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(10deg); }
+        }
+
+        .rule-text h3 {
+            font-size: 1.6rem;
+            color: var(--cor-principal-cacau);
+            margin-bottom: 4px;
+        }
+
+        .highlight-price {
+            color: var(--cor-rosa-destaque);
+            font-weight: 800;
+        }
+
+        .highlight-cookie {
+            background: var(--cor-principal-cacau);
+            color: var(--cor-branco);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 1.4rem;
+        }
+
+        .rule-text p {
+            font-size: 1rem;
+            color: var(--cor-cinza-texto);
+        }
+
+        /* SIMULADOR DE COMPRAS (PARA TESTAR AS ANIMAÇÕES REQUISITADAS) */
+        .simulation-bar {
+            background: #ebd4d7;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .simulation-btn {
+            background: var(--cor-principal-cacau);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicao-suave);
+        }
+
+        .simulation-btn:hover {
+            background: var(--cor-rosa-destaque);
+        }
+
+        /* CONTEÚDO PRINCIPAL / CARDÁPIO ATUAL */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--cor-rosa-destaque);
+            padding-left: 12px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .menu-card {
+            background: var(--cor-branco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #f1e4e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transicao-suave);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 44, 17, 0.1);
+        }
+
+        .menu-card-body {
+            padding: 20px;
+        }
+
+        .menu-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--cor-principal-cacau);
+        }
+
+        .menu-card-desc {
+            font-size: 0.95rem;
+            color: var(--cor-cinza-texto);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .menu-card-footer {
+            padding: 15px 20px;
+            background: #faf2f3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1e4e6;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--cor-principal-cacau);
+        }
+
+        .buy-btn {
+            background: var(--cor-rosa-destaque);
+            color: var(--cor-branco);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicao-suave);
+        }
+
+        .buy-btn:hover {
+            background: var(--cor-principal-cacau);
+        }
+
+        /* MODAL DA LOJA DE FIDELIDADE DO CLIENTE */
+        .loyalty-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4a, 2c, 11, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .loyalty-modal-card {
+            background: var(--cor-branco);
+            width: 90%;
+            max-width: 650px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: scaleUpModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleUpModal {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .loyalty-modal-header {
+            background: var(--cor-principal-cacau);
+            color: var(--cor-branco);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .loyalty-modal-header h3 {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            color: var(--cor-branco);
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: var(--transicao-suave);
+        }
+
+        .close-modal-btn:hover {
+            color: var(--cor-rosa-suave);
+        }
+
+        .loyalty-modal-body {
+            padding: 24px;
+            max-height: 75vh;
+            overflow-y: auto;
+            background-color: var(--cor-fundo-creme);
+        }
+
+        .loyalty-explanation {
+            background: var(--cor-branco);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 6px solid var(--cor-rosa-destaque);
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .loyalty-explanation h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: var(--cor-principal-cacau);
+        }
+
+        .loyalty-explanation p {
+            font-size: 0.95rem;
+            color: var(--cor-cinza-texto);
+            line-height: 1.5;
+        }
+
+        .user-current-status {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cor-rosa-destaque);
+            background: #fff0f2;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .loyalty-store-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(74, 44, 17, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .loyalty-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .loyalty-item-card {
+            background: var(--cor-branco);
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #f1e4e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .loyalty-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .loyalty-item-card h5 {
+            font-size: 1.1rem;
+            color: var(--cor-principal-cacau);
+            margin-bottom: 6px;
+        }
+
+        .loyalty-item-card p {
+            font-size: 0.85rem;
+            color: var(--cor-cinza-texto);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .exchange-btn {
+            background: var(--cor-rosa-destaque);
+            color: var(--cor-branco);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            transition: var(--transicao-suave);
+        }
+
+        .exchange-btn:hover {
+            background: var(--cor-principal-cacau);
+        }
+
+        /* PARTÍCULAS DE COOKIES ANIMADAS (EFEITO ÍMÃ) */
+        .animated-cookie-particle {
+            position: fixed;
+            font-size: 1.8rem;
+            pointer-events: none;
+            z-index: 99999;
+            transition: top 1.2s cubic-bezier(0.25, 1, 0.5, 1), left 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s ease, opacity 1.2s ease;
+        }
+
+        /* PAINEL ADMINISTRATIVO ("GESTÃO ONLINE") */
+        .admin-section {
+            background: var(--cor-branco);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f1e4e6;
+        }
+
+        .admin-header {
+            border-bottom: 3px solid var(--cor-rosa-destaque);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h3 {
+            font-size: 1.6rem;
+            color: var(--cor-principal-cacau);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        @media(min-width: 992px) {
+            .admin-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .admin-box {
+            background: #faf5f6;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ebd4d7;
+        }
+
+        .admin-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--cor-principal-cacau);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* FORMULÁRIOS DA GESTÃO */
+        .admin-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .admin-form input, .admin-form select, .admin-form textarea {
+            padding: 10px;
+            border: 1px solid #dcd0d2;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--cor-principal-cacau);
+            background: var(--cor-branco);
+        }
+
+        .admin-form input:focus, .admin-form select:focus {
+            outline: none;
+            border-color: var(--cor-rosa-destaque);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--cor-branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f1e4e6;
+        }
+
+        .admin-table th {
+            background: #fff0f2;
+            font-weight: 700;
+            color: var(--cor-principal-cacau);
+        }
+
+        .badge-cookie-price {
+            background: var(--cor-principal-cacau);
+            color: var(--cor-branco);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicao-suave);
+        }
+
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+
+        /* RADAR DE BAIRROS FREQUENTES (REGENTE FEIJÓ) */
+        .radar-leaderboard {
+            list-style: none;
+        }
+
+        .radar-leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--cor-branco);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid var(--cor-principal-cacau);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .radar-leaderboard-item:nth-child(1) {
+            border-left-color: #gold;
+            background: #fffbeb;
+        }
+
+        .neighborhood-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rank-position {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--cor-rosa-destaque);
+            width: 25px;
+        }
+
+        .orders-count {
+            background: var(--cor-rosa-destaque);
+            color: var(--cor-branco);
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        .marketing-tip-box {
+            background: #fff0f2;
+            border: 1px solid var(--cor-rosa-destaque);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: var(--cor-principal-cacau);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .marketing-tip-box h5 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: var(--cor-rosa-destaque);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE SIMULAÇÃO DE COMPRA -->
+    <div class="simulation-bar">
+        ⚙️ Simulador do Fluxo: 
+        <button class="simulation-btn" onclick="simulatePurchase(20)">Gastar R$ 20 (Ganhar 1 🍪)</button>
+        <button class="simulation-btn" onclick="simulatePurchase(60)">Gastar R$ 60 (Ganhar 3 🍪)</button>
+        <button class="simulation-btn" onclick="simulatePurchase(120)">Gastar R$ 120 (Ganhar 6 🍪)</button>
+    </div>
+
+    <!-- HEADER / BARRA DE NAVEGAÇÃO -->
+    <header>
+        <div class="logo-container">
+            <h1>Cuki<span>Shop</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#gestao">Gestão Online</a></li>
+            <li>
+                <!-- MINI COOKIE DA BARRA DE NAVEGAÇÃO -->
+                <div class="navbar-loyalty-status" onclick="toggleLoyaltyModal()">
+                    <span class="mini-cookie-icon">🍪</span>
+                    <span class="cookie-balance-badge" id="navCookieCount">12</span>
+                </div>
+            </li>
+        </ul>
+    </header>
+
+    <!-- BANNER ROTATIVO (ESTILO CACAU LOVERS) -->
+    <div class="cookie-lovers-banner">
+        <div class="banner-slides">
+            <div class="banner-slide active" style="background-color: #4a2c11;">
+                <div class="banner-content">
+                    <h2>Feliz Hoje é saborear o que importa: <span>Cookies!</span></h2>
+                    <p>Curta o refúgio do sabor artesanal com nossa receita secreta exclusiva.</p>
+                </div>
+            </div>
+            <div class="banner-slide" style="background-color: #d96b7a;">
+                <div class="banner-content">
+                    <h2>Um mundo de vantagens exclusivas te espera!</h2>
+                    <p>Acumule Cukis digitais e resgate experiências açucaradas imperdíveis.</p>
+                </div>
+            </div>
+            <div class="banner-slide" style="background-color: #5c3818;">
+                <div class="banner-content">
+                    <h2>Seus pontos duram até 4 meses completos!</h2>
+                    <p>Troque por descontos, brindes e caixas promocionais personalizadas.</p>
+                </div>
+            </div>
+        </div>
+        <div class="banner-progress-container">
+            <div class="banner-progress-bar" id="bannerProgress"></div>
+        </div>
+    </div>
+
+    <!-- FAIXA DE REGRA DO PROGRAMA -->
+    <div class="loyalty-rule-section">
+        <div class="rule-container">
+            <div class="coin-animation-wrapper">
+                <span class="digital-cookie-coin">🍪</span>
+            </div>
+            <div class="rule-text">
+                <h3>A cada <span class="highlight-price">R$ 20</span> em compras, você ganha <span class="highlight-cookie">1 Cookie</span></h3>
+                <p>Os pontos ficam disponíveis por até 4 meses para serem trocados por produtos exclusivos no painel.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO DO CARDÁPIO PRINCIPAL -->
+    <main class="main-container" id="cardapio">
+        <h3 class="section-title">Nosso Cardápio Tradicional</h3>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-card-body">
+                    <h4 class="menu-card-title">Cookie Triplo Chocolate</h4>
+                    <p class="menu-card-desc">Massa de cacau black belga com pedaços generosos de chocolate meio amargo, blend ao leite e chocolate branco.</p>
+                </div>
+                <div class="menu-card-footer">
+                    <span class="menu-price">R$ 22,00</span>
+                    <button class="buy-btn" onclick="simulatePurchase(22)">Comprar</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-body">
+                    <h4 class="menu-card-title">Cookie Red Velvet Cremoso</h4>
+                    <p class="menu-card-desc">Tradicional receita vermelha com toque leve de baunilha, recheado com um autêntico creme de cream cheese.</p>
+                </div>
+                <div class="menu-card-footer">
+                    <span class="menu-price">R$ 25,00</span>
+                    <button class="buy-btn" onclick="simulatePurchase(25)">Comprar</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-body">
+                    <h4 class="menu-card-title">Cookie Clássico Vanilla Chips</h4>
+                    <p class="menu-card-desc">Nossa massa amanteigada tradicional com gotas crocantes de chocolate nobre que derretem na boca.</p>
+                </div>
+                <div class="menu-card-footer">
+                    <span class="menu-price">R$ 20,00</span>
+                    <button class="buy-btn" onclick="simulatePurchase(20)">Comprar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL ADMINISTRATIVO ("GESTÃO ONLINE") INTEGRADO SEM EXCLUSÕES -->
+        <section class="admin-section" id="gestao">
+            <div class="admin-header">
+                <h3>🖥️ Painel Administrativo de Gestão</h3>
+                <span style="font-size: 0.9rem; color: var(--cor-cinza-texto);">Regente Feijó / SP</span>
+            </div>
+
+            <div class="admin-grid">
+                <!-- CONFIGURADOR DA LOJA DE FIDELIDADE -->
+                <div class="admin-box">
+                    <h4>⚙️ Configurar Prêmios da Loja de Fidelidade</h4>
+                    <p style="font-size: 0.9rem; color: var(--cor-cinza-texto); margin-bottom: 15px;">Configure quais itens estarão disponíveis na loja de troca por pontos acumulados.</p>
+                    
+                    <form class="admin-form" id="loyaltyItemForm" onsubmit="addLoyaltyProduct(event)">
+                        <input type="text" id="prodName" placeholder="Nome do Prêmio (Ex: Cookie Grande)" required style="flex: 1; min-width: 180px;">
+                        <input type="text" id="prodDesc" placeholder="Breve descrição ou termos de resgate" required style="flex: 1.5; min-width: 220px;">
+                        <input type="number" id="prodPrice" placeholder="Preço (Cookies)" required style="width: 130px;">
+                        <select id="prodIcon" style="width: 110px;">
+                            <option value="🍪">🍪 Cookie</option>
+                            <option value="🥤">🥤 Bebida</option>
+                            <option value="🎁">🎁 Caixa</option>
+                            <option value="🎟️">🎟️ Cupom</option>
+                        </select>
+                        <button type="submit" class="buy-btn" style="height: 42px;">Adicionar Item</button>
+                    </form>
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Ícone</th>
+                                <th>Nome do Prêmio</th>
+                                <th>Descrição</th>
+                                <th>Preço</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLoyaltyTableBody">
+                            <!-- Inserção dinâmica via script -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- RADAR DE BAIRROS FREQUENTES -->
+                <div class="admin-box">
+                    <h4>📍 Radar de Bairros Frequentes</h4>
+                    <p style="font-size: 0.88rem; color: var(--cor-cinza-texto); margin-bottom: 15px;">
+                        Ranking automatizado baseado no cruzamento de dados de entregas efetuadas em Regente Feijó.
+                    </p>
+
+                    <ul class="radar-leaderboard" id="radarContainer">
+                        <!-- Inserção dinâmica via algoritmo de mapeamento de banco de dados -->
+                    </ul>
+
+                    <div class="marketing-tip-box">
+                        <h5>🎯 Insights Otimizados de Marketing</h5>
+                        <div id="marketingTipText">Processando dados geográficos de entrega...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DA LOJA DE FIDELIDADE (AO CLICAR NO MINI COOKIE) -->
+    <div class="loyalty-modal-overlay" id="loyaltyModal">
+        <div class="loyalty-modal-card">
+            <div class="loyalty-modal-header">
+                <h3><span>🍪</span> Cuki Lovers Club - Loja de Pontos</h3>
+                <button class="close-modal-btn" onclick="toggleLoyaltyModal()">&times;</button>
+            </div>
+            <div class="loyalty-modal-body">
+                <div class="loyalty-explanation">
+                    <h4>Como funciona nosso Clube de Vantagens?</h4>
+                    <p>Cada compra gera pontos automaticamente baseado no valor pago (A cada R$ 20 = 1 Cuki Digital). Seus Cukis têm validade garantida de <strong>4 meses</strong>. Acumule e troque agora mesmo por delícias ou vantagens exclusivas criadas pela nossa equipe!</p>
+                    <div class="user-current-status">
+                        Seu Saldo Atual: <span id="modalCookieBalance">12</span> Cookies 🍪
+                    </div>
+                </div>
+
+                <h4 class="loyalty-store-title">Prêmios Disponíveis para Troca</h4>
+                <div class="loyalty-products-grid" id="clientLoyaltyGrid">
+                    <!-- Sincronizado automaticamente com o Painel de Gestão -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SEÇÃO 1: LÓGICA DO BANNER ROTATIVO (ESTILO CACAU LOVERS) ---
+        const slides = document.querySelectorAll('.banner-slide');
+        const progressBar = document.getElementById('bannerProgress');
+        let currentSlide = 0;
+        const slideTime = 5000; // 5 segundos por slide
+        let startTimestamp = null;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+            startTimestamp = performance.now();
+        }
+
+        function animateProgress(timestamp) {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const elapsed = timestamp - startTimestamp;
+            const progress = Math.min((elapsed / slideTime) * 100, 100);
+            progressBar.style.width = progress + '%';
+
+            if (elapsed >= slideTime) {
+                nextSlide();
+            }
+            requestAnimationFrame(animateProgress);
+        }
+        requestAnimationFrame(animateProgress);
+
+
+        // --- SEÇÃO 2: BANCO DE DADOS EM MEMÓRIA E SINCRONIZAÇÃO (ADMIN -> CLIENTE) ---
+        let loyaltyProducts = [
+            { id: 1, name: "Cookie Clássico Grátis", desc: "Resgate um cookie clássico de baunilha totalmente na faixa.", price: 6, icon: "🍪" },
+            { id: 2, name: "Café Espresso Gourmet", desc: "Acompanhamento perfeito para harmonizar com seu cookie favorito.", price: 4, icon: "🥤" },
+            { id: 3, name: "Caixa Presente Premium", desc: "Embalagem decorativa estilizada com laço rosa para presentear alguém.", price: 10, icon: "🎁" }
+        ];
+
+        let userCookiesBalance = 12;
+
+        function renderLoyaltyStore() {
+            const adminTableBody = document.getElementById('adminLoyaltyTableBody');
+            const clientGrid = document.getElementById('clientLoyaltyGrid');
+            
+            // Limpa as tabelas existentes para re-renderização limpa
+            adminTableBody.innerHTML = '';
+            clientGrid.innerHTML = '';
+
+            loyaltyProducts.forEach(prod => {
+                // Inserção na tabela do administrador
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-size: 1.5rem; text-align:center;">${prod.icon}</td>
+                    <td style="font-weight: 600;">${prod.name}</td>
+                    <td style="font-size: 0.9rem; color:#666;">${prod.desc}</td>
+                    <td><span class="badge-cookie-price">${prod.price} Cukis</span></td>
+                    <td><button class="remove-btn" onclick="removeLoyaltyProduct(${prod.id})">Excluir</button></td>
+                `;
+                adminTableBody.appendChild(tr);
+
+                // Inserção no grid de troca do cliente
+                const card = document.createElement('div');
+                card.className = 'loyalty-item-card';
+                card.innerHTML = `
+                    <div>
+                        <span class="loyalty-item-icon">${prod.icon}</span>
+                        <h5>${prod.name}</h5>
+                        <p>${prod.desc}</p>
+                    </div>
+                    <button class="exchange-btn" onclick="exchangePoints(${prod.price}, '${prod.name}')">Trocar por ${prod.price} 🍪</button>
+                `;
+                clientGrid.appendChild(card);
+            });
+
+            // Atualiza os contadores
+            document.getElementById('navCookieCount').innerText = userCookiesBalance;
+            document.getElementById('modalCookieBalance').innerText = userCookiesBalance;
+        }
+
+        function addLoyaltyProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('prodName').value;
+            const desc = document.getElementById('prodDesc').value;
+            const price = parseInt(document.getElementById('prodPrice').value);
+            const icon = document.getElementById('prodIcon').value;
+
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                desc: desc,
+                price: price,
+                icon: icon
+            };
+
+            loyaltyProducts.push(newProduct);
+            document.getElementById('loyaltyItemForm').reset();
+            renderLoyaltyStore();
+        }
+
+        function removeLoyaltyProduct(id) {
+            loyaltyProducts = loyaltyProducts.filter(p => p.id !== id);
+            renderLoyaltyStore();
+        }
+
+        function exchangePoints(cost, productName) {
+            if (userCookiesBalance >= cost) {
+                userCookiesBalance -= cost;
+                alert(`Sucesso! Você resgatou "${productName}" por ${cost} cookies.`);
+                renderLoyaltyStore();
+            } else {
+                alert("Saldo insuficiente de cookies para efetuar esta troca.");
+            }
+        }
+
+        function toggleLoyaltyModal() {
+            const modal = document.getElementById('loyaltyModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+
+        // --- SEÇÃO 3: ANIMAÇÃO DE ÍMÃ MAGNÉTICO DOS MINI COOKIES SUBINDO ---
+        function simulatePurchase(amount) {
+            // Regra: A cada R$ 20 = 1 cookie
+            const cookiesGained = Math.floor(amount / 20);
+            if (cookiesGained < 1) {
+                alert(`Compra de R$ ${amount.toFixed(2)} registrada! Para ganhar cookies digitais, o valor precisa atingir pelo menos R$ 20,00.`);
+                return;
+            }
+            
+            triggerCookieMagnetAnimation(cookiesGained);
+        }
+
+        function triggerCookieMagnetAnimation(quantity) {
+            const targetElement = document.querySelector('.navbar-loyalty-status');
+            const targetRect = targetElement.getBoundingClientRect();
+            
+            // Centro exato do ícone da navbar
+            const targetX = targetRect.left + (targetRect.width / 2);
+            const targetY = targetRect.top + (targetRect.height / 2);
+
+            // Criar nuvem de partículas de cookies baseada na quantidade ganha
+            const totalParticles = quantity * 4; // Multiplicador para deixar o visual mais rico
+            
+            for (let i = 0; i < totalParticles; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.innerText = '🍪';
+                    particle.className = 'animated-cookie-particle';
+                    
+                    // Início aleatório na base inferior da tela (horizontal espalhado)
+                    const startX = Math.random() * window.innerWidth;
+                    const startY = window.innerHeight + 30;
+                    
+                    particle.style.left = startX + 'px';
+                    particle.style.top = startY + 'px';
+                    particle.style.transform = 'scale(0.5)';
+                    document.body.appendChild(particle);
+
+                    // Etapa 1: Subir flutuando na tela de forma orgânica
+                    setTimeout(() => {
+                        const midX = startX + (Math.random() * 160 - 80);
+                        const midY = window.innerHeight * 0.45 + (Math.random() * 120);
+                        
+                        particle.style.left = midX + 'px';
+                        particle.style.top = midY + 'px';
+                        particle.style.transform = `scale(1.6) rotate(${Math.random() * 360}deg)`;
+                        
+                        // Etapa 2: Atração Magnética instantânea em direção ao carrinho na navbar
+                        setTimeout(() => {
+                            particle.style.left = targetX + 'px';
+                            particle.style.top = targetY + 'px';
+                            particle.style.transform = 'scale(0.2) rotate(540deg)';
+                            particle.style.opacity = '0.1';
+
+                            // Remoção e incremento final no término da trajetória do ímã
+                            setTimeout(() => {
+                                particle.remove();
+                                if (i === totalParticles - 1) {
+                                    userCookiesBalance += quantity;
+                                    renderLoyaltyStore();
+                                    
+                                    // Feedback visual de impacto (Efeito pulso)
+                                    targetElement.style.transform = 'scale(1.25)';
+                                    setTimeout(() => targetElement.style.transform = 'scale(1)', 250);
+                                }
+                            }, 1150);
+                        }, 1100);
+                    }, 60);
+                }, i * 120);
+            }
+        }
+
+
+        // --- SEÇÃO 4: ALGORITMO DO RADAR DE BAIRROS FREQUENTES (REGENTE FEIJÓ) ---
+        // Simulação de banco de dados real de pedidos de delivery efetuados no sistema
+        const orderHistoryDatabase = [
+            { id: 101, bairro: "Centro" }, { id: 102, bairro: "Vila Nova" },
+            { id: 103, bairro: "Centro" }, { id: 104, bairro: "Jardim Primavera" },
+            { id: 105, bairro: "Vila Nova" }, { id: 106, bairro: "Centro" },
+            { id: 107, bairro: "Pioneiros" }, { id: 108, bairro: "Vila Nova" },
+            { id: 109, bairro: "Centro" }, { id: 110, bairro: "Jardim Primavera" },
+            { id: 111, bairro: "Centro" }, { id: 112, bairro: "Pioneiros" },
+            { id: 113, bairro: "Vila Nova" }, { id: 114, bairro: "Centro" },
+            { id: 115, bairro: "Conjunto Habitacional Pinheiros" }
+        ];
+
+        function processNeighborhoodRadar() {
+            // Mapeia a frequência de pedidos por bairro
+            const frequencyMap = orderHistoryDatabase.reduce((acc, order) => {
+                acc[order.bairro] = (acc[order.bairro] || 0) + 1;
+                return acc;
+            }, {});
+
+            // Transforma em array estruturado e ordena de forma decrescente
+            const rankedBairros = Object.keys(frequencyMap).map(bairro => {
+                return { name: bairro, count: frequencyMap[bairro] };
+            }).sort((a, b) => b.count - a.count);
+
+            const container = document.getElementById('radarContainer');
+            container.innerHTML = '';
+
+            rankedBairros.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'radar-leaderboard-item';
+                li.innerHTML = `
+                    <div class="neighborhood-info">
+                        <span class="rank-position">#${index + 1}</span>
+                        <span style="font-weight:600;">${item.name}</span>
+                    </div>
+                    <span class="orders-count">${item.count} pedidos</span>
+                `;
+                container.appendChild(li);
+            });
+
+            // Geração automática do Insight Estratégico baseado nas posições do ranking de Regente Feijó
+            if (rankedBairros.length > 1) {
+                const top1 = rankedBairros[0].name;
+                const top2 = rankedBairros[1].name;
+                
+                document.getElementById('marketingTipText').innerHTML = `
+                    O bairro <strong>${top1}</strong> lidera o consumo absoluto de cookies no município com <strong>${rankedBairros[0].count} entregas</strong>. <br><br>
+                    🎯 <strong>Recomendação Tática:</strong> Direcione 65% do seu orçamento de panfletagem impressa para o <strong>${top1}</strong> para reter o público. Paralelamente, configure anúncios geolocalizados do Instagram para o bairro <strong>${top2}</strong> para capturar novos clientes em expansão!
+                `;
+            }
+        }
+
+        // INICIALIZAÇÃO AUTOMÁTICA DA APLICAÇÃO AO CARREGAR
+        window.onload = () => {
+            renderLoyaltyStore();
+            processNeighborhoodRadar();
+        };
+    </script>
+</body>
+</html>
